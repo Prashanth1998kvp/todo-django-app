@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Tasks Calendar</title>
+
+  <!-- FullCalendar -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    #calendar {
+      max-width: 1200px;
+      margin: 40px auto;
+      min-height: 700px;   /* 🔥 CRITICAL */
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>My Tasks Calendar</h1>
+
+<div id="calendar"></div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    console.log("FullCalendar loaded:", typeof FullCalendar);
+
+    const calendarEl = document.getElementById('calendar');
+
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'dayGridMonth',
+
+      headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'dayGridMonth,timeGridWeek,timeGridDay'
+      },
+
+      events: '/api/tasks/',
+
+      dateClick: function(info) {
+        window.location.href = '/todo/' + info.dateStr + '/';
+      }
+    });
+
+    calendar.render();
+  });
+</script>
+
+</body>
+</html>
